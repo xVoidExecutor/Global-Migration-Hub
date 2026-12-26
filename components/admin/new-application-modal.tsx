@@ -1,5 +1,6 @@
 "use client"
 
+import { officialVisaName } from "@/lib/visa-official-names"
 import { NATIONALITIES } from "@/lib/nationalities"
 import { useState, useRef } from "react"
 import { X, Upload, Image as ImageIcon } from "lucide-react"
@@ -449,7 +450,7 @@ export function NewApplicationModal({
               <option value="">Select a type</option>
               {VISA_TYPES.map((t) => (
                 <option key={t} value={t}>
-                  {t}
+                  {officialVisaName(form.destinationCountry, t)}
                 </option>
               ))}
             </select>
