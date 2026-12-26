@@ -121,7 +121,7 @@ export default function AdminDocumentsPage() {
                       <div className="min-w-0 flex-1">
                         <p className="break-words font-medium leading-snug text-foreground">{app.fullName}</p>
                         <p className="break-words text-xs text-muted-foreground">
-                          {app.visaType || "Visa"} · {app.destinationCountry ? formatCountry(app.destinationCountry) : "-"}
+                          {app.visaType || "Visa"} · {app.destinationCountry ? formatCountry(app.destinationCountry) : "N/A"}
                         </p>
                         <div className="mt-1.5 flex flex-wrap items-center gap-2">
                           <span className={`rounded-full px-2 py-0.5 text-[11px] font-semibold ${badgeClass(app)}`}>
