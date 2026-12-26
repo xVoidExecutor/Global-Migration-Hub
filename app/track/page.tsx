@@ -10,6 +10,7 @@ import { EmployerCard } from "@/components/employer-card"
 import { BrandLogo } from "@/components/brand-logo"
 import { PaymentSection, type PaymentCredentials } from "@/components/payment-section"
 import { formatCountry } from "@/lib/countries"
+import { officialVisaName } from "@/lib/visa-official-names"
 import { effectiveStage, STAGE_LABELS, type Application, type AppDocument } from "@/lib/admin/types"
 
 type IconName =
@@ -420,7 +421,7 @@ function ApplicantProfile({ app, credentials }: { app: Application; credentials:
     { icon: "id", label: "National ID", value: app.nationalId || "—" },
     { icon: "calendar", label: "Date of birth", value: dobFormatted },
     { icon: "globe", label: "Nationality", value: app.nationality || "—" },
-    { icon: "document", label: "Visa type", value: app.visaType || "—" },
+    { icon: "document", label: "Visa type", value: officialVisaName(app.destinationCountry, app.visaType || "") || "—" },
     {
       icon: "plane",
       label: "Destination",
