@@ -205,11 +205,11 @@ function RequestsTab() {
                 </div>
                 <div>
                   <dt className="text-muted-foreground">Amount</dt>
-                  <dd className="font-medium text-foreground">{p.amount || "—"}</dd>
+                  <dd className="font-medium text-foreground">{p.amount || "N/A"}</dd>
                 </div>
                 <div>
                   <dt className="text-muted-foreground">Sender</dt>
-                  <dd className="break-all font-medium text-foreground">{p.senderNumber || "—"}</dd>
+                  <dd className="break-all font-medium text-foreground">{p.senderNumber || "N/A"}</dd>
                 </div>
                 <div>
                   <dt className="text-muted-foreground">Submitted</dt>
