@@ -1,5 +1,6 @@
 "use client"
 
+import { NATIONALITIES } from "@/lib/nationalities"
 import { useState, useRef } from "react"
 import { X, Upload, Image as ImageIcon } from "lucide-react"
 import { Button } from "@/components/ui/button"
@@ -241,7 +242,6 @@ export function NewApplicationModal({
   const fields: { key: keyof Omit<typeof emptyForm, "applyingMethod" | "agencyCountry" | "agencyName" | "agencyReferenceNo" | "passportType" | "passportNumber" | "nationalId" | "trackingMethod">; label: string; type?: string }[] = [
     { key: "fullName", label: "Full Name" },
     { key: "dateOfBirth", label: "Date of Birth", type: "date" },
-    { key: "nationality", label: "Nationality" },
     { key: "email", label: "Email", type: "email" },
     { key: "phone", label: "Phone" },
     { key: "travelDate", label: "Travel Date", type: "date" },
@@ -415,6 +415,23 @@ export function NewApplicationModal({
               {DESTINATION_COUNTRIES.map((c) => (
                 <option key={c} value={c}>
                   {formatCountry(c)}
+                </option>
+              ))}
+            </select>
+          </div>
+          <div className="min-w-0">
+            <label htmlFor="nationality" className="mb-1.5 block text-sm font-medium text-foreground">
+              Nationality
+            </label>
+            <select id="nationality"
+              value={form.nationality}
+              onChange={(e) => update("nationality", e.target.value)}
+              className="w-full rounded-md border border-input bg-background px-3 py-2 text-sm text-foreground outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
+            >
+              <option value="">Select nationality</option>
+              {NATIONALITIES.map((n) => (
+                <option key={n} value={n}>
+                  {n}
                 </option>
               ))}
             </select>
