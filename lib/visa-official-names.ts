@@ -38,13 +38,30 @@ const KEYS: Record<string, string> = {
   "Airport Transit Visa": "transit", "Transit Visa": "transit",
 }
 
+// Shown when the selected country has no specific name for a category
+const SHORT: Record<string, string> = {
+  "Global Work Permit Visa": "Work Visa",
+  "International Student Visa": "Student Visa",
+  "Tourist & Visitor Visa": "Visitor Visa",
+  "Business & Trade Visa": "Business Visa",
+  "Airport Transit Visa": "Transit Visa",
+  "Permanent Residency (PR) Visa": "Permanent Resident Visa",
+  "Diplomatic & Official Visa": "Diplomatic / Official Visa",
+  "Employer Sponsored Visa": "Employer Sponsored Work Visa",
+  "Seasonal & Agricultural Worker Visa": "Seasonal Worker Visa",
+  "Investor & Entrepreneur Visa": "Investor / Entrepreneur Visa",
+  "Dependent & Parent Visa": "Dependant Visa",
+  "Hajj & Umrah Pilgrimage Visa": "Hajj / Umrah Visa",
+}
+
 export function officialVisaName(country: string | null | undefined, visaType: string): string {
   const entry = NAMES[country ?? ""]
   const key = KEYS[visaType]
-  if (!entry || !key) return visaType
+  const fallback = SHORT[visaType] ?? visaType
+  if (!entry || !key) return fallback
   const [work, student, visitor, extra] = entry
   const all: Record<string, string | undefined> = { work, student, visitor, ...extra }
-  return all[key] ?? visaType
+  return all[key] ?? fallback
 }
 
 export function officialVisaOptions<T extends { value: string; label: string }>(country: string, options: T[]): T[] {
