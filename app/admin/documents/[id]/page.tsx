@@ -338,7 +338,7 @@ export default function AdminApplicationDocumentsPage({ params }: { params: Prom
         <div className="mb-5 rounded-2xl border border-border bg-card p-4">
           <h1 className="font-serif text-xl font-bold text-foreground">{app.fullName}</h1>
           <p className="mt-1 text-sm text-muted-foreground">
-            {app.visaType || "Visa"} · {app.destinationCountry ? formatCountry(app.destinationCountry) : "-"} ·{" "}
+            {app.visaType || "Visa"} · {app.destinationCountry ? formatCountry(app.destinationCountry) : "N/A"} ·{" "}
             {stageLabel(app)}
           </p>
         </div>
