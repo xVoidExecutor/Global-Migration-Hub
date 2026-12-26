@@ -1,5 +1,6 @@
 "use client"
 
+import { NATIONALITIES } from "@/lib/nationalities"
 import { useState, useRef, useMemo } from "react"
 import { X, Pencil, Trash2, Upload } from "lucide-react"
 import { Button } from "@/components/ui/button"
@@ -36,7 +37,7 @@ const VISA_DETAIL_LABELS: Record<string, string> = {
 }
 
 function formatDate(iso: string) {
-  if (!iso) return "—"
+  if (!iso) return "N/A"
   return new Date(iso).toLocaleDateString(undefined, { year: "numeric", month: "short", day: "numeric" })
 }
 
@@ -303,7 +304,7 @@ export function ApplicationModal({
             <div className="flex flex-wrap items-start justify-between gap-3">
               <div>
                 <div className="break-all font-serif text-lg font-semibold text-foreground">
-                  Ref: {app.passportNumber || "—"}
+                  Ref: {app.passportNumber || "N/A"}
                 </div>
                 <div className="break-words text-sm text-muted-foreground">
                   {displayVisaType(app.visaType) || "Visa"} Application · {formatCountry(app.destinationCountry)}
@@ -368,7 +369,7 @@ export function ApplicationModal({
                     ].map(([label, value]) => (
                       <div key={label}>
                         <dt className="text-xs uppercase tracking-wide text-muted-foreground">{label}</dt>
-                        <dd className="break-words font-medium text-foreground">{value || "—"}</dd>
+                        <dd className="break-words font-medium text-foreground">{value || "N/A"}</dd>
                       </div>
                     ))}
                     <div>
@@ -380,7 +381,7 @@ export function ApplicationModal({
                             <img src={app.employerLogoUrl} alt={app.employerName} className="size-full object-contain" />
                           </span>
                         )}
-                        {app.employerName || "—"}
+                        {app.employerName || "N/A"}
                       </dd>
                       {hasEmployerInfo(app.employerInfo) && (
                         <dd className="mt-1 space-y-0.5 text-xs font-normal text-muted-foreground">
@@ -494,11 +495,19 @@ export function ApplicationModal({
                     </div>
                     <div>
                       <label className="mb-1 block text-xs font-medium text-muted-foreground">Nationality</label>
-                      <input
+                      <select
                         value={profileForm.nationality}
                         onChange={(e) => setProfileForm((f) => ({ ...f, nationality: e.target.value }))}
                         className="w-full rounded-lg border border-input bg-background px-2.5 py-1.5 text-sm text-foreground"
-                      />
+                      >
+                        <option value="">Select nationality</option>
+                        {profileForm.nationality && !NATIONALITIES.includes(profileForm.nationality) && <option value={profileForm.nationality}>{profileForm.nationality}</option>}
+                        {NATIONALITIES.map((n) => (
+                          <option key={n} value={n}>
+                            {n}
+                          </option>
+                        ))}
+                      </select>
                     </div>
                     <div>
                       <label className="mb-1 block text-xs font-medium text-muted-foreground">Email</label>
@@ -527,7 +536,7 @@ export function ApplicationModal({
                     <div>
                       <label className="mb-1 block text-xs font-medium text-muted-foreground">Agency Reference No</label>
                       <input
-                        value={profileForm.agencyReferenceNo || "—"}
+                        value={profileForm.agencyReferenceNo || "N/A"}
                         readOnly
                         aria-readonly="true"
                         className="w-full cursor-not-allowed rounded-lg border border-input bg-muted/40 px-2.5 py-1.5 text-sm text-muted-foreground"
