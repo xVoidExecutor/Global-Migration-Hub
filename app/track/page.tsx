@@ -412,24 +412,24 @@ function ApplicantProfile({ app, credentials }: { app: Application; credentials:
   const fmtDate = (value: string) =>
     new Date(value).toLocaleDateString(undefined, { year: "numeric", month: "short", day: "numeric" })
 
-  const dobFormatted = app.dateOfBirth ? fmtDate(app.dateOfBirth) : "—"
+  const dobFormatted = app.dateOfBirth ? fmtDate(app.dateOfBirth) : "N/A"
   const appCode = `GMH-${app.id.replace(/\D/g, "").slice(-6) || "000000"}`
 
   // Shown two per row (side by side). `wide` tiles take the full row.
   const infoTiles = arrangeTiles([
-    { icon: "passport", label: "Passport No.", value: app.passportNumber || "—" },
-    { icon: "id", label: "National ID", value: app.nationalId || "—" },
+    { icon: "passport", label: "Passport No.", value: app.passportNumber || "N/A" },
+    { icon: "id", label: "National ID", value: app.nationalId || "N/A" },
     { icon: "calendar", label: "Date of birth", value: dobFormatted },
-    { icon: "globe", label: "Nationality", value: app.nationality || "—" },
-    { icon: "document", label: "Visa type", value: officialVisaName(app.destinationCountry, app.visaType || "") || "—" },
+    { icon: "globe", label: "Nationality", value: app.nationality || "N/A" },
+    { icon: "document", label: "Visa type", value: officialVisaName(app.destinationCountry, app.visaType || "") || "N/A" },
     {
       icon: "plane",
       label: "Destination",
-      value: app.destinationCountry ? formatCountry(app.destinationCountry) : "—",
+      value: app.destinationCountry ? formatCountry(app.destinationCountry) : "N/A",
     },
-    { icon: "passport", label: "Passport type", value: app.passportType || "—" },
-    { icon: "phone", label: "Phone", value: app.phone || "—" },
-    { icon: "mail", label: "Email", value: app.email || "—", wide: true },
+    { icon: "passport", label: "Passport type", value: app.passportType || "N/A" },
+    { icon: "phone", label: "Phone", value: app.phone || "N/A" },
+    { icon: "mail", label: "Email", value: app.email || "N/A", wide: true },
     { icon: "id", label: "App. ID", value: appCode },
     { icon: "clock", label: "Submitted", value: fmtDate(app.submittedAt) },
     ...(app.travelDate ? [{ icon: "calendar" as IconName, label: "Travel date", value: fmtDate(app.travelDate) }] : []),
