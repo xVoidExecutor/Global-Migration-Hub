@@ -1,5 +1,6 @@
 "use client"
 
+import { NATIONALITIES } from "@/lib/nationalities"
 import { Suspense, useRef, useState, type FormEvent } from "react"
 import Link from "next/link"
 import { useSearchParams } from "next/navigation"
@@ -423,13 +424,18 @@ function ApplyPageContent() {
                     <label htmlFor="nationality" className="block text-sm font-medium text-foreground">
                       Nationality <span className="text-destructive">*</span>
                     </label>
-                    <input
-                      id="nationality"
+                    <select id="nationality"
                       value={nationality}
                       onChange={(e) => setNationality(e.target.value)}
-                      placeholder="e.g. Bangladeshi"
                       className={fieldClass()}
-                    />
+                    >
+                      <option value="">Select nationality</option>
+                      {NATIONALITIES.map((n) => (
+                        <option key={n} value={n}>
+                          {n}
+                        </option>
+                      ))}
+                    </select>
                   </div>
                   <div>
                     <label htmlFor="email" className="block text-sm font-medium text-foreground">
