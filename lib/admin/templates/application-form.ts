@@ -1,3 +1,4 @@
+import { NATIONALITY_TO_COUNTRY } from "@/lib/nationalities"
 import { PDFDocument, StandardFonts, rgb, type PDFFont, type PDFPage } from "pdf-lib"
 import { clean, fetchBytes } from "../pdf-builder"
 import type { Application } from "../types"
@@ -66,27 +67,6 @@ const P_SIGN_DATE_1 = [S(3, 105.3, 344.8, 9.5), S(3, 125.6, 344.8, 9.5), S(3, 14
 const P_SIGN_DATE_2 = [S(3, 386.8, 409.2, 9.5), S(3, 408.7, 409.2, 9.5), S(3, 431.5, 409.2, 9.5)]
 
 // ---- helpers -------------------------------------------------------------------------
-
-const DEMONYM_TO_COUNTRY: Record<string, string> = {
-  BANGLADESHI: "BANGLADESH",
-  INDIAN: "INDIA",
-  PAKISTANI: "PAKISTAN",
-  NEPALESE: "NEPAL",
-  NEPALI: "NEPAL",
-  "SRI LANKAN": "SRI LANKA",
-  FILIPINO: "PHILIPPINES",
-  EGYPTIAN: "EGYPT",
-  INDONESIAN: "INDONESIA",
-  VIETNAMESE: "VIETNAM",
-  THAI: "THAILAND",
-  CHINESE: "CHINA",
-  TURKISH: "TURKEY",
-  NIGERIAN: "NIGERIA",
-  KENYAN: "KENYA",
-  GHANAIAN: "GHANA",
-  AMERICAN: "UNITED STATES",
-  BRITISH: "UNITED KINGDOM",
-}
 
 function upper(value: unknown) {
   return clean(value).toUpperCase()
@@ -186,7 +166,7 @@ export async function fillApplicationForm(
   const passportNumber = fd.passportNumber || app.passportNumber
   const dateOfBirth = fd.dateOfBirth || app.dateOfBirth
   const nationalId = fd.nationalId || app.nationalId
-  const countryOfPassport = upper(fd.countryOfPassport) || DEMONYM_TO_COUNTRY[nationality] || nationality
+  const countryOfPassport = upper(fd.countryOfPassport) || NATIONALITY_TO_COUNTRY[nationality] || nationality
 
   // Page 1 - Part A
   const names = splitName(fullName, fd.familyName, fd.givenNames)
