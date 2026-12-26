@@ -4,7 +4,6 @@ import { Suspense, useRef, useState, type FormEvent } from "react"
 import Link from "next/link"
 import { useSearchParams } from "next/navigation"
 import { BrandMark } from "@/components/brand-logo"
-import { officialVisaName, officialVisaOptions } from "@/lib/visa-official-names"
 import {
   CheckCircle2,
   ShieldCheck,
@@ -18,6 +17,7 @@ import { Button } from "@/components/ui/button"
 import { DocumentUpload } from "@/components/document-upload"
 import { CustomSelect } from "@/components/custom-select"
 import { VISA_TYPE_OPTIONS } from "@/lib/visa-type-meta"
+import { officialVisaName, officialVisaOptions } from "@/lib/visa-official-names"
 import {
   ALL_COUNTRIES,
   COUNTRY_CODES,
@@ -528,7 +528,7 @@ function ApplyPageContent() {
                         id="visaType"
                         value={visaType}
                         onChange={setVisaType}
-                        options={VISA_TYPE_OPTIONS}
+                        options={officialVisaOptions(destinationCountry, VISA_TYPE_OPTIONS)}
                         placeholder="Select a visa type"
                       />
                     </div>
@@ -869,7 +869,7 @@ function SuccessModal({ data }: { data: SubmittedInfo }) {
 
         <p className="mt-4 text-sm text-muted-foreground">
           Dear <span className="font-semibold text-foreground">{data.fullName}</span>, your application for{" "}
-          <span className="font-semibold text-foreground">{data.visaType}</span> to{" "}
+          <span className="font-semibold text-foreground">{officialVisaName(data.destinationCountry, data.visaType)}</span> to{" "}
           <span className="font-semibold text-foreground">{data.destinationCountry}</span> has been successfully
           received.
         </p>
