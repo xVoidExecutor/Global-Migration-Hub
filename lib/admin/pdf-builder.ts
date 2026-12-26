@@ -46,7 +46,7 @@ async function embedAny(pdf: PDFDocument, bytes: Uint8Array): Promise<PDFImage |
 }
 
 export function formatDate(value?: string) {
-  if (!value) return "-"
+  if (!value) return "N/A"
   const d = new Date(value)
   if (Number.isNaN(d.getTime())) return clean(value)
   return d.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" })
@@ -176,7 +176,7 @@ export class Builder {
     const colW = (PAGE_W - MARGIN * 2 - gap) / 2
     for (let i = 0; i < rows.length; i += 2) {
       const pair = rows.slice(i, i + 2)
-      const wrapped = pair.map(([, v]) => this.wrap(v && clean(v) ? v : "-", this.font, 10.5, colW).slice(0, 3))
+      const wrapped = pair.map(([, v]) => this.wrap(v && clean(v) ? v : "N/A", this.font, 10.5, colW).slice(0, 3))
       const maxLines = Math.max(...wrapped.map((w) => w.length))
       const height = 12 + maxLines * 13 + 8
       this.ensure(height)
