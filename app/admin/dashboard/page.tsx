@@ -240,12 +240,12 @@ export default function AdminDashboardPage() {
                           {stageLabel(app)}
                         </span>
                         <span className="min-w-0 break-words text-right text-xs text-muted-foreground">
-                          {app.destinationCountry ? formatCountry(app.destinationCountry) : "—"}
+                          {app.destinationCountry ? formatCountry(app.destinationCountry) : "N/A"}
                         </span>
                       </div>
 
                       <div className="flex min-w-0 flex-wrap items-center justify-between gap-x-2 gap-y-1 text-[11px] text-muted-foreground">
-                        <span className="min-w-0 break-words">{app.visaType || "—"}</span>
+                        <span className="min-w-0 break-words">{app.visaType || "N/A"}</span>
                         <span>Submitted {formatDate(app.submittedAt)}</span>
                       </div>
                     </button>
