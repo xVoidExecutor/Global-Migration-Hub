@@ -23,7 +23,7 @@ export function ApplicantProfile({ app }: { app: Application }) {
   const [doc, setDoc] = useState<{ doc: AppDocument; title: string } | null>(null)
   const [origin, setOrigin] = useState("https://globalmigrationhub.com")
   useEffect(() => setOrigin(window.location.origin), [])
-  useEffect(() => window.scrollTo(0, 0), [tab])
+  useEffect(() => { window.scrollTo(0, 0) }, [tab])
 
   const stage = effectiveStage(app)
   const rejected = stage === "rejected"
