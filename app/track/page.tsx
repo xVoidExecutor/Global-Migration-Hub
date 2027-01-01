@@ -148,7 +148,7 @@ function TrackPageContent() {
           </p>
         </div>
       ) : result ? (
-        <ApplicantProfile app={result} />
+        <ApplicantProfile app={result} credentials={{ passport: passportParam || undefined, nationalId: nationalIdParam || undefined, dob: dobParam }} />
       ) : canSearch && hasSearched ? (
         <div className="mx-auto flex min-h-[calc(100vh-76px)] max-w-md animate-in flex-col items-center justify-center px-4 py-14 text-center fade-in-0 slide-in-from-bottom-4 duration-700 sm:px-6">
           <div className="flex size-16 items-center justify-center">
