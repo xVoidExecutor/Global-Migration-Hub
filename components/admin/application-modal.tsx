@@ -138,15 +138,6 @@ export function ApplicationModal({
     }
   }
 
-  const [extra, setExtra] = useState(app.profileExtra ?? {})
-  const [extraSaved, setExtraSaved] = useState(false)
-
-  function handleSaveExtra() {
-    onUpdateProfile(app.id, { profileExtra: extra })
-    setExtraSaved(true)
-    setTimeout(() => setExtraSaved(false), 1500)
-  }
-
   function handleSaveProfile() {
     onUpdateProfile(app.id, profileForm)
     // Keep the company (name + original logo) in the permanent saved list for next time.
@@ -689,34 +680,6 @@ export function ApplicationModal({
                 placeholder="e.g. Missing bank statement — please resubmit with updated documents."
                 className="w-full rounded-xl border border-input bg-background px-3 py-2 text-sm text-foreground"
               />
-            </div>
-          </section>
-
-          <section className="rounded-2xl border border-border p-4">
-            <h4 className="mb-3 text-sm font-semibold text-foreground">Applicant profile info</h4>
-            <div className="grid gap-3">
-              {(
-                [
-                  ["emergencyContact", "Emergency contact", "text"],
-                  ["education", "Education", "text"],
-                  ["workExperience", "Work experience", "text"],
-                  ["languageTest", "Language test", "text"],
-                  ["updatedOn", "Updated by our team (date)", "date"],
-                ] as const
-              ).map(([key, label, type]) => (
-                <label key={key} className="block text-sm font-medium text-foreground">
-                  {label}
-                  <input
-                    type={type}
-                    value={extra[key] ?? ""}
-                    onChange={(e) => setExtra({ ...extra, [key]: e.target.value })}
-                    className="mt-1.5 block w-full min-w-0 rounded-xl border border-input bg-background px-3 py-2 text-sm font-normal"
-                  />
-                </label>
-              ))}
-              <Button type="button" onClick={handleSaveExtra} className="h-9 rounded-xl px-4 text-sm">
-                {extraSaved ? "Saved ✓" : "Save profile info"}
-              </Button>
             </div>
           </section>
 

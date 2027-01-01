@@ -1,7 +1,6 @@
 import { NextResponse } from "next/server"
 import { getRedis } from "@/lib/admin/redis"
 import { getTrackingMethod, type Application } from "@/lib/admin/types"
-import { memberCode } from "@/lib/member-code"
 import { rateLimit } from "@/lib/rate-limit"
 import { loadCompanies } from "@/lib/companies-server"
 import { matchCompany, pickEmployerInfo, cleanEmployerInfo } from "@/lib/companies"
@@ -74,7 +73,6 @@ export async function GET(request: Request) {
   const { internalNotes, trackingLinkToken, ...publicApplication } = match
   void internalNotes
   void trackingLinkToken
-  publicApplication.memberCode = memberCode(match.id)
 
   // Attach the saved company's official name, logo and details (ABN, address, contact…) so the
   // applicant's profile always shows the current information from the permanent company list.
