@@ -108,7 +108,17 @@ export interface ScannedIdentity {
   spouseName?: string
 }
 
+export interface ProfileExtra {
+  emergencyContact?: string
+  education?: string
+  workExperience?: string
+  languageTest?: string
+  updatedOn?: string // YYYY-MM-DD
+}
+
 export interface Application {
+  profileExtra?: ProfileExtra
+  memberCode?: string // added by /api/visa-status, never stored
   id: string
   // Step 1: Personal & Contact Information
   fullName: string
